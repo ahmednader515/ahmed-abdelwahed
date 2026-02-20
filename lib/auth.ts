@@ -7,6 +7,7 @@ import { Adapter } from "next-auth/adapters";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { prismaAdapter } from "@/lib/auth/prisma-adapter";
+import { SessionManager } from "@/lib/session-manager";
 
 export const auth = async () => {
   const session = await getServerSession(authOptions);
@@ -59,6 +60,12 @@ export const authOptions: AuthOptions = {
           throw new Error("Invalid credentials");
         }
 
+        // 🔑 KEY CHECK: Prevent login if user is already active (only for regular users)
+        // TEACHER and ADMIN can login on multiple devices
+        if (user.isActive && user.role !== "TEACHER" && user.role !== "ADMIN") {
+          throw new Error("UserAlreadyLoggedIn");
+        }
+
         return {
           id: user.id,
           name: user.fullName,
@@ -81,20 +88,10 @@ export const authOptions: AuthOptions = {
     error: "/sign-in",
   },
   callbacks: {
-    async session({ token, session }) {
-      if (token) {
-        session.user.id = token.id;
-        session.user.name = token.name;
-        session.user.phoneNumber = token.phoneNumber;
-        session.user.image = token.picture ?? undefined;
-        session.user.role = token.role;
-      }
-
-      return session;
-    },
     async jwt({ token, user }) {
       if (user) {
-        // When user first signs in, set the token with user data
+        // User just logged in - create session
+        const sessionId = await SessionManager.createSession(user.id);
         return {
           ...token,
           id: user.id,
@@ -102,11 +99,47 @@ export const authOptions: AuthOptions = {
           phoneNumber: user.phoneNumber,
           picture: (user as any).picture,
           role: user.role,
+          sessionId: sessionId,
+        };
+      }
+      return token;
+    },
+    async session({ token, session }) {
+      if (!token || !token.sessionId) {
+        // Initial login - use token data
+        if (token) {
+          session.user.id = token.id as string;
+          session.user.name = token.name as string;
+          session.user.phoneNumber = token.phoneNumber as string;
+          session.user.image = token.picture as string | undefined;
+          session.user.role = token.role as string;
+        }
+        return session;
+      }
+
+      // Validate session on every request
+      const { user: validatedUser, isValid } = await SessionManager.validateSession(
+        token.sessionId as string,
+        token.id as string
+      );
+
+      if (!isValid) {
+        // Return expired session to force re-authentication
+        return {
+          ...session,
+          user: { id: "", name: "", email: "", role: "", phoneNumber: "", image: "" },
+          expires: "1970-01-01T00:00:00.000Z"
         };
       }
 
-      // On subsequent requests, return the existing token
-      return token;
+      // Populate session with validated user data
+      session.user.id = validatedUser?.id || (token.id as string);
+      session.user.name = validatedUser?.fullName || (token.name as string);
+      session.user.phoneNumber = validatedUser?.phoneNumber || (token.phoneNumber as string);
+      session.user.image = validatedUser?.image || (token.picture as string | undefined);
+      session.user.role = validatedUser?.role || (token.role as string);
+
+      return session;
     },
   },
   debug: process.env.NODE_ENV === "development",

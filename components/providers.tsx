@@ -7,6 +7,7 @@ import { Toaster } from "sonner";
 import { RTLProvider } from "@/components/providers/rtl-provider";
 import { ThemeProvider as BrandThemeProvider } from "@/components/theme-provider";
 import { NavigationProvider } from "@/lib/contexts/navigation-context";
+import { SessionMonitor } from "@/components/session-monitor";
 import { useEffect } from "react";
 
 // Component to handle session loading states
@@ -29,6 +30,7 @@ export const Providers = ({ children }: { children: React.ReactNode }) => {
       refetchInterval={0} // Disable automatic refetching
       refetchOnWindowFocus={false} // Disable refetch on window focus
       refetchWhenOffline={false} // Don't refetch when offline
+      refetchOnMount={true} // ✅ Important: Refetch on mount
     >
       <SessionHandler>
         <RTLProvider>
@@ -41,6 +43,7 @@ export const Providers = ({ children }: { children: React.ReactNode }) => {
             >
               <NavigationProvider>
                 <ToastProvider />
+                <SessionMonitor />
                 {children}
                 <Toaster />
               </NavigationProvider>

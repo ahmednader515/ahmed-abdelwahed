@@ -17,6 +17,8 @@ export const CourseNavbar = () => {
   const handleLogout = async () => {
     setIsLoggingOut(true);
     try {
+      // Call logout API to end session
+      await fetch("/api/auth/logout", { method: "POST" });
       await signOut({ callbackUrl: "/" });
     } catch (error) {
       console.error("Logout error:", error);

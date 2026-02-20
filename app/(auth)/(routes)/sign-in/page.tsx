@@ -35,6 +35,30 @@ export default function SignInPage() {
     setIsLoading(true);
 
     try {
+      // First, validate credentials and check login status
+      const statusResponse = await fetch("/api/auth/validate-and-check-status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          phoneNumber: formData.phoneNumber,
+          password: formData.password
+        })
+      });
+
+      const statusData = await statusResponse.json();
+
+      if (!statusData.isValid) {
+        toast.error("رقم الهاتف أو كلمة المرور غير صحيحة");
+        return;
+      }
+
+      // If already logged in, redirect to device-conflict page
+      if (statusData.isAlreadyLoggedIn) {
+        router.push(`/device-conflict?phoneNumber=${encodeURIComponent(formData.phoneNumber)}`);
+        return;
+      }
+
+      // Proceed with normal sign-in
       const result = await signIn("credentials", {
         phoneNumber: formData.phoneNumber,
         password: formData.password,
@@ -42,6 +66,10 @@ export default function SignInPage() {
       });
 
       if (result?.error) {
+        if (result.error === "UserAlreadyLoggedIn") {
+          router.push(`/device-conflict?phoneNumber=${encodeURIComponent(formData.phoneNumber)}`);
+          return;
+        }
         if (result.error === "CredentialsSignin") {
           toast.error("رقم الهاتف أو كلمة المرور غير صحيحة");
         } else {

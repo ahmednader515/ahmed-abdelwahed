@@ -8,10 +8,19 @@ import { ScrollProgress } from "@/components/scroll-progress";
 import { LogOut } from "lucide-react";
 
 export const Navbar = () => {
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
 
-  const handleLogout = () => {
-    signOut({ callbackUrl: "/" });
+  // Check if session is valid (not expired or empty)
+  const isValidSession = session?.user?.id && session.user.id !== "";
+
+  const handleLogout = async () => {
+    try {
+      // Call logout API to end session
+      await fetch("/api/auth/logout", { method: "POST" });
+      await signOut({ callbackUrl: "/" });
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
   };
 
   return (
@@ -32,7 +41,7 @@ export const Navbar = () => {
 
           {/* Right side items */}
           <div className="flex items-center gap-4">
-            {!session ? (
+            {!isValidSession || status === "unauthenticated" ? (
               <>
                 <Button className="bg-brand hover:bg-brand/90 text-white" asChild>
                   <Link href="/sign-up">انشاء الحساب</Link>
