@@ -95,7 +95,7 @@ export default async function AdminCourseIdPage({
                         </span>
                         {!isComplete && (
                             <div className="text-xs text-muted-foreground mt-2">
-                                <div className="grid grid-cols-2 gap-2">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                                     <div className={`flex items-center gap-1 ${completionStatus.title ? 'text-brand' : 'text-red-600'}`}>
                                         <span>{completionStatus.title ? '✓' : '✗'}</span>
                                         <span>العنوان</span>

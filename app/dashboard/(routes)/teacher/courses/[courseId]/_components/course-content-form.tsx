@@ -108,24 +108,8 @@ export const CourseContentForm = ({
                     <div className="animate-spin h-6 w-6 border-4 border-primary rounded-full border-t-transparent" />
                 </div>
             )}
-            <div className="font-medium flex items-center justify-between">
+            <div className="font-medium">
                 محتوى الكورس (فصول واختبارات)
-                <div className="flex gap-2">
-                    <Button onClick={() => router.push(`/dashboard/teacher/quizzes/create?courseId=${courseId}`)} variant="ghost">
-                        <PlusCircle className="h-4 w-4 mr-2" />
-                        إضافة اختبار
-                    </Button>
-                    <Button onClick={() => setIsCreating((current) => !current)} variant="ghost">
-                        {isCreating ? (
-                            <>إلغاء</>
-                        ) : (
-                            <>
-                                <PlusCircle className="h-4 w-4 mr-2" />
-                                إضافة فصل
-                            </>
-                        )}
-                    </Button>
-                </div>
             </div>
             {isCreating && (
                 <div className="mt-4 space-y-4">
@@ -163,6 +147,22 @@ export const CourseContentForm = ({
                     قم بالسحب والإفلات لترتيب الفصول والاختبارات
                 </p>
             )}
+            <div className="mt-4 pt-4 border-t flex flex-wrap gap-2 justify-end">
+                <Button onClick={() => router.push(`/dashboard/teacher/quizzes/create?courseId=${courseId}`)} variant="ghost">
+                    <PlusCircle className="h-4 w-4 mr-2 shrink-0" />
+                    إضافة اختبار
+                </Button>
+                <Button onClick={() => setIsCreating((current) => !current)} variant="ghost">
+                    {isCreating ? (
+                        <>إلغاء</>
+                    ) : (
+                        <>
+                            <PlusCircle className="h-4 w-4 mr-2 shrink-0" />
+                            إضافة فصل
+                        </>
+                    )}
+                </Button>
+            </div>
         </div>
     );
 }; 

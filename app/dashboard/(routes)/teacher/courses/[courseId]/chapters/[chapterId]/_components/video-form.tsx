@@ -146,7 +146,7 @@ export const VideoForm = ({
             {isEditing && (
                 <div className="mt-4">
                     <Tabs defaultValue="upload" className="w-full">
-                        <TabsList className="grid w-full grid-cols-2">
+                        <TabsList className="grid w-full grid-cols-1 sm:grid-cols-2">
                             <TabsTrigger value="upload" className="flex items-center gap-2">
                                 <Upload className="h-4 w-4" />
                                 رفع فيديو

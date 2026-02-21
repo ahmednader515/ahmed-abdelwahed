@@ -29,8 +29,23 @@ export const Footer = () => {
             ? 'md:rtl:pr-56 md:ltr:pl-56 lg:rtl:pr-80 lg:ltr:pl-80' 
             : ''
         }`}>
-          <div className="inline-block bg-brand/10 border-2 border-brand/20 rounded-lg px-6 py-3 mb-4">
-            <p className="font-semibold text-lg text-brand"> واتساب : 01101327465</p>
+          <div className="flex flex-wrap justify-center gap-4 mb-4">
+            <a
+              href="https://wa.me/201101327465"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block bg-brand/10 border-2 border-brand/20 rounded-lg px-4 py-2 hover:bg-brand/20 transition-colors"
+            >
+              <p className="font-semibold text-brand">واتساب السكرتارية : 01101327465</p>
+            </a>
+            <a
+              href="https://wa.me/201061329025"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block bg-brand/10 border-2 border-brand/20 rounded-lg px-4 py-2 hover:bg-brand/20 transition-colors"
+            >
+              <p className="font-semibold text-brand">واتساب المستر : 01061329025</p>
+            </a>
           </div>
           
           <p>© {new Date().getFullYear()} Mordesu Studio. جميع الحقوق محفوظة</p>

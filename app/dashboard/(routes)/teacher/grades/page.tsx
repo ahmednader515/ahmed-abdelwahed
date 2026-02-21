@@ -361,7 +361,7 @@ const GradesPage = () => {
                                     <CardTitle>ملخص النتيجة</CardTitle>
                                 </CardHeader>
                                 <CardContent>
-                                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                                         <div className="text-center">
                                             <div className="text-2xl font-bold text-blue-600">
                                                 {selectedResult.score}/{selectedResult.totalPoints}
@@ -413,7 +413,7 @@ const GradesPage = () => {
                                                     </Badge>
                                                 </div>
                                                 <p className="text-sm text-muted-foreground mb-2">{answer.question.text}</p>
-                                                <div className="grid grid-cols-2 gap-4 text-sm">
+                                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                                                     <div>
                                                         <span className="font-medium">إجابة الطالب:</span>
                                                         <p className="text-muted-foreground">{answer.studentAnswer}</p>

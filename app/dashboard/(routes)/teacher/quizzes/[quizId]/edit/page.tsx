@@ -103,11 +103,10 @@ const EditQuizPage = () => {
 
     const fetchCourses = async () => {
         try {
-            const response = await fetch("/api/courses");
+            const response = await fetch("/api/teacher/courses");
             if (response.ok) {
                 const data = await response.json();
-                const teacherCourses = data.filter((course: Course) => course.isPublished);
-                setCourses(teacherCourses);
+                setCourses(data);
             }
         } catch (error) {
             console.error("Error fetching courses:", error);
@@ -492,7 +491,7 @@ const EditQuizPage = () => {
             </div>
 
             <div className="space-y-6">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                         <Label>اختر الكورس</Label>
                         <Select value={selectedCourse} onValueChange={(value) => {
@@ -621,7 +620,7 @@ const EditQuizPage = () => {
                     />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                         <Label>مدة الاختبار (بالدقائق)</Label>
                         <Input
@@ -763,7 +762,7 @@ const EditQuizPage = () => {
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-4">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-2">
                                         <Label>نوع السؤال</Label>
                                         <Select

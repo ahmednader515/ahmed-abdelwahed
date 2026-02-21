@@ -148,7 +148,7 @@ const QuizViewPage = ({ params }: { params: Promise<{ quizId: string }> }) => {
                                 <p className="text-muted-foreground">{quiz.description || "لا يوجد وصف"}</p>
                             </div>
                             
-                            <div className="grid grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <h4 className="font-medium mb-1">الكورس</h4>
                                     <Badge variant="outline">{quiz.course.title}</Badge>

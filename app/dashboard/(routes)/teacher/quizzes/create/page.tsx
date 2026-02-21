@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Plus, Trash2, GripVertical, X, Mic } from "lucide-react";
 import { toast } from "sonner";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useNavigationRouter } from "@/lib/hooks/use-navigation-router";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { UploadDropzone } from "@/lib/uploadthing";
@@ -64,10 +64,12 @@ interface CourseItem {
 const CreateQuizPage = () => {
     const router = useNavigationRouter();
     const pathname = usePathname();
+    const searchParams = useSearchParams();
     const dashboardPath = pathname.includes("/dashboard/admin/")
         ? "/dashboard/admin/quizzes"
         : "/dashboard/teacher/quizzes";
     const [courses, setCourses] = useState<Course[]>([]);
+    const courseIdFromUrl = searchParams.get("courseId") ?? "";
     const [selectedCourse, setSelectedCourse] = useState<string>("");
     const [quizTitle, setQuizTitle] = useState("");
     const [quizDescription, setQuizDescription] = useState("");
@@ -85,15 +87,14 @@ const CreateQuizPage = () => {
 
     useEffect(() => {
         fetchCourses();
-        
-        // Check if courseId is provided in URL params
-        const urlParams = new URLSearchParams(window.location.search);
-        const courseIdFromUrl = urlParams.get('courseId');
+    }, []);
+
+    useEffect(() => {
         if (courseIdFromUrl) {
             setSelectedCourse(courseIdFromUrl);
             fetchCourseItems(courseIdFromUrl);
         }
-    }, []);
+    }, [courseIdFromUrl]);
 
     useEffect(() => {
         return () => {
@@ -105,11 +106,10 @@ const CreateQuizPage = () => {
 
     const fetchCourses = async () => {
         try {
-            const response = await fetch("/api/courses");
+            const response = await fetch("/api/teacher/courses");
             if (response.ok) {
                 const data = await response.json();
-                const teacherCourses = data.filter((course: Course) => course.isPublished);
-                setCourses(teacherCourses);
+                setCourses(data);
             }
         } catch (error) {
             console.error("Error fetching courses:", error);
@@ -428,7 +428,7 @@ const CreateQuizPage = () => {
             </div>
 
             <div className="space-y-6">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                         <Label>اختر الكورس</Label>
                         <Select value={selectedCourse} onValueChange={(value) => {
@@ -567,7 +567,7 @@ const CreateQuizPage = () => {
                     />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                         <Label>مدة الاختبار (بالدقائق)</Label>
                         <Input
@@ -705,7 +705,7 @@ const CreateQuizPage = () => {
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-4">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="space-y-2">
                                         <Label>نوع السؤال</Label>
                                         <Select

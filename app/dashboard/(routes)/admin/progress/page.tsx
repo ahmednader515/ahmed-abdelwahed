@@ -221,7 +221,7 @@ const ProgressPage = () => {
                                             <span className="font-bold">{progressPercentage.toFixed(1)}%</span>
                                         </div>
                                         <Progress value={progressPercentage} className="w-full" />
-                                        <div className="grid grid-cols-2 gap-4 text-center">
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-center">
                                             <div>
                                                 <div className="text-2xl font-bold text-green-600">{completedProgress}</div>
                                                 <div className="text-sm text-muted-foreground">مكتمل</div>
