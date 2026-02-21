@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -61,7 +61,7 @@ interface CourseItem {
     isPublished: boolean;
 }
 
-const CreateQuizPage = () => {
+const CreateQuizContent = () => {
     const router = useNavigationRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
@@ -812,4 +812,10 @@ const CreateQuizPage = () => {
     );
 };
 
-export default CreateQuizPage; 
+export default function CreateQuizPage() {
+    return (
+        <Suspense fallback={<div className="flex items-center justify-center min-h-[400px]">جاري التحميل...</div>}>
+            <CreateQuizContent />
+        </Suspense>
+    );
+} 
