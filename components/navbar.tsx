@@ -27,14 +27,14 @@ export const Navbar = () => {
     <div className="fixed top-0 w-full z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link href="/" className="flex items-center">
+          {/* Logo - sized to fit fully in navbar without cropping */}
+          <Link href="/" className="flex items-center shrink-0 py-2">
             <Image
               src="/logo.png"
               alt="Logo"
-              width={150}
-              height={150}
-              className="ml-2"
+              width={100}
+              height={40}
+              className="ml-2 object-contain object-center"
               unoptimized
             />
           </Link>
